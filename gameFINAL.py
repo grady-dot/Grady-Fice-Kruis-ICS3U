@@ -244,10 +244,15 @@ while running:
         #        kill_sound.play()
 
         if check_collision_enemy(player,enemies_1) == True:
+            pygame.mixer.stop()
             player_y = player_ystart
             player_x = player_xstart
-            death_sound.play()
             kill_2_sound.play()
+            time.sleep(0.5)
+            if PLAYER == (131, 52, 235):
+                PLAYER = (255, 76, 181)
+                speed = speed / 2
+                powerdown_sound.play()
 
     # Coin Goal
     if score == 4:
@@ -255,8 +260,7 @@ while running:
         win_sound.play()
         time.sleep(5)
         win_sound.stop()
-        score = 0
-        pygame.quit
+        quit()
         
             
     # Check for coins
